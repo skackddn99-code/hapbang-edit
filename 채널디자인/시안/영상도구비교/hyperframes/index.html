@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Malgun Gothic", sans-serif; }
+      #bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      #card { position: absolute; left: 64px; top: 64px; width: 720px; padding: 34px 40px 30px;
+              background: rgba(20,20,24,0.78); border-radius: 26px; box-shadow: 0 6px 18px rgba(0,0,0,0.43); color: #fff; }
+      .stroke { -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
+      #t { font-size: 56px; font-weight: 700; line-height: 1.1; }
+      #ko { font-size: 28px; color: #bebec6; margin-top: 6px; }
+      #bar { display: flex; gap: 8px; margin: 18px 0; }
+      #bar i { flex: 1; height: 4px; border-radius: 2px; }
+      .tags { display: flex; gap: 10px; margin-bottom: 18px; }
+      .tag { font-size: 22px; font-weight: 700; padding: 6px 15px; border-radius: 20px; border: 2px solid; background: rgb(44,42,50); }
+      .line { font-size: 28px; font-weight: 700; line-height: 1.5; }
+      #foot { font-size: 22px; color: #bebec6; margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+      <img id="bg" class="clip" src="assets/bg.jpg" data-start="0" data-duration="3" data-track-index="0" />
+      <div id="card" class="clip" data-start="0" data-duration="3" data-track-index="1">
+        <div id="t" class="stroke">It Takes Two</div>
+        <div id="ko">잇 테이크 투</div>
+        <div id="bar"><i style="background:#ff99cc"></i><i style="background:#c48c5c"></i></div>
+        <div class="tags">
+          <span class="tag" style="color:#ff99cc;border-color:#ff99cc">2인 전용 협동 어드벤처</span>
+          <span class="tag" style="color:#fff1d6;border-color:#fff1d6">화면 분할</span>
+        </div>
+        <div class="line stroke">이혼을 앞둔 부부 코디와 메이가 인형이 돼 버렸다!</div>
+        <div class="line stroke">둘이 힘을 합쳐야만 앞으로 갈 수 있는 게임</div>
+        <div id="foot">Hazelight Studios · EA · 2021</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#card .line", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.15 }, 0.3);
+      tl.to("#card", { opacity: 0, duration: 0.4, ease: "power1.in" }, 2.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
