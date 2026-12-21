@@ -46,3 +46,6 @@ speaker-colored subtitles with Korean line-breaking rules, scene/cut handling, g
 (replaced with `C:/Users/YOU/...`), it was only run on Windows with an NVIDIA GPU, there are no tests, and the
 final render step depends on an external editing skill and CapCut that are not included. No recordings or
 transcripts are included. Gemini scripts read `GEMINI_API_KEY` from the environment.
+
+## License
+MIT (`LICENSE`).
